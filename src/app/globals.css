@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --editor-bg: #0f0f0f;
+  --editor-surface: #1a1a1a;
+  --editor-border: #2a2a2a;
+  --editor-accent: #3b82f6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--editor-bg);
+  color: #e5e5e5;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Timeline specific */
+.timeline-track {
+  position: relative;
+  min-height: 48px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.timeline-element {
+  position: absolute;
+  height: 36px;
+  top: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: filter 0.1s;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 12px;
+  color: white;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+.timeline-element:hover {
+  filter: brightness(1.2);
+}
+
+.timeline-element.selected {
+  outline: 2px solid #60a5fa;
+  outline-offset: 1px;
+}
+
+/* Resize handles */
+.resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+  z-index: 10;
+}
+
+.resize-handle-left {
+  left: -4px;
+}
+
+.resize-handle-right {
+  right: -4px;
+}
+
+/* Selection box */
+.element-selected {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 2px;
+}
+
+/* Panel transitions */
+.panel-transition {
+  transition: width 0.2s ease, opacity 0.2s ease;
+}
+
+/* Drag ghost */
+.dragging {
+  opacity: 0.7;
+}
+
+/* Media thumbnail */
+.media-thumb {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors;
+}
+
+.btn-secondary {
+  @apply bg-zinc-700 hover:bg-zinc-600 text-white px-4 py-2 rounded-lg font-medium text-sm transition-colors;
+}
+
+.btn-danger {
+  @apply bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg text-sm transition-colors;
+}
+
+.btn-icon {
+  @apply p-2 rounded-lg hover:bg-zinc-700 text-zinc-400 hover:text-white transition-colors;
+}
+
+/* Input styles */
+.input-field {
+  @apply bg-zinc-800 border border-zinc-600 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors;
+}
+
+.input-label {
+  @apply text-xs text-zinc-400 mb-1 block;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 bg-zinc-800 border border-zinc-600 px-2 py-1 rounded text-xs text-white shadow-lg pointer-events-none;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}

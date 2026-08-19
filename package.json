@@ -1,0 +1,31 @@
+{
+  "name": "video-editor",
+  "version": "1.0.0",
+  "description": "Local video editor powered by Remotion",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "remotion": "npx remotion"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4",
+    "@remotion/player": "^4",
+    "next": "^14",
+    "react": "^18",
+    "react-dom": "^18",
+    "remotion": "^4",
+    "uuid": "^11.1.0",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@types/uuid": "^10",
+    "autoprefixer": "^10.5.4",
+    "postcss": "^8.5.26",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5"
+  }
+}
